@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
-require('dotenv').config();
+const fs = require('fs');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 app.disable('x-powered-by');
@@ -14,8 +15,23 @@ app.use('/api/orders', require('./routes/orderRoutes'));
 app.use('/api/payments', require('./routes/paymentRoutes'));
 app.use('/api/admin', require('./routes/adminRoutes'));
 
-app.get('/api', (req, res) => res.json({ message: "Shubh's Botanical Store API is running", version: '2.0' }));
-app.use(express.static(path.join(__dirname)));
+app.get('/api', (req, res) => res.json({ message: "Shubh's Botanical Store API is running", version: '3.0' }));
+
+// Serve plant and editorial images
+app.use('/images', express.static(path.join(__dirname, 'images')));
+
+// Serve React build if present, otherwise fallback to static root
+const clientDist = path.join(__dirname, 'client', 'dist');
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get('/{*splat}', (req, res, next) => {
+    if (req.path.startsWith('/api')) return next();
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+} else {
+  app.use(express.static(path.join(__dirname)));
+}
+
 app.use((req, res) => res.status(404).json({ message: 'Route not found.' }));
 
 async function startServer() {
@@ -31,4 +47,9 @@ async function startServer() {
     process.exit(1);
   }
 }
-startServer();
+
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;
