@@ -1,0 +1,28 @@
+{
+  "name": "shubhs-botanical-store",
+  "version": "1.0.0",
+  "description": "Shubh's Botanical Atelier — Curated Plants Store by Shubham Chourasiya",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "seed:plants": "node scripts/seed-plants.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubhamc33/OnlineShoppingSystem.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/shubhamc33/OnlineShoppingSystem/issues"
+  },
+  "homepage": "https://github.com/shubhamc33/OnlineShoppingSystem#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.5"
+  }
+}

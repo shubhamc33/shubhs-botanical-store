@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shubh's — The Art of Living Green</title>
+  <meta name="description" content="Shubh's Botanical Atelier — curated indoor plants, sculptural succulents, air-purifying foliage, and serene blooms by Shubham Chourasiya.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">Shubh's</span>
+        <span class="logo-tag">botanicals</span>
+      </a>
+      <div class="delivery">A LITTLE MORE WILD<strong>Bring the outside in.</strong></div>
+      <div class="searchbar">
+        <select id="categoryFilter" aria-label="Filter by plant category">
+          <option value="all">All plants</option>
+          <option value="Indoor Plants">Indoor Plants</option>
+          <option value="Succulents">Succulents</option>
+          <option value="Statement Plants">Statement Plants</option>
+          <option value="Air Purifying">Air Purifying</option>
+          <option value="Flowering Plants">Flowering Plants</option>
+        </select>
+        <input id="searchInput" placeholder="Search Monstera, Succulent, Snake Plant…" aria-label="Search plants">
+        <button onclick="searchProducts()" aria-label="Search">⌕</button>
+      </div>
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu">☰</button>
+      <nav class="nav-links">
+        <a href="products.html">The collection</a>
+        <a data-account-link href="login.html">My account</a>
+        <a href="orders.html">Orders</a>
+        <a data-admin-link href="admin.html" hidden>Studio</a>
+        <a data-logout href="#" hidden>Sign out</a>
+        <a class="cart-pill" href="cart.html">Basket (<span data-cart-count>0</span>)</a>
+      </nav>
+    </div>
+    <nav class="subnav" aria-label="Plant categories">
+      <a href="products.html">All botanicals</a>
+      <a href="products.html?category=Indoor%20Plants">Indoor plants</a>
+      <a href="products.html?category=Succulents">Succulents</a>
+      <a href="products.html?category=Statement%20Plants">Statement plants</a>
+      <a href="products.html?category=Air%20Purifying">Air purifying</a>
+      <a href="products.html?category=Flowering%20Plants">Flowering plants</a>
+      <a href="#our-story">Philosophy</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-panel">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="botanical-floats" aria-hidden="true">
+          <span class="float-leaf">❦</span>
+          <span class="float-leaf">✦</span>
+          <span class="float-leaf">❧</span>
+          <span class="float-leaf">✧</span>
+        </div>
+        <div class="hero-copy">
+          <div class="eyebrow">Shubh's Botanical Atelier · Curated Living Greenery</div>
+          <h1>Let life<br>take <em>root.</em></h1>
+          <span class="hero-script">a softer kind of living</span>
+          <p>Hand-picked indoor plants, sunlit succulents, and calming blooms—grown to bring quiet poetry into every corner of your home.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="products.html">Explore the collection <span>↗</span></a>
+            <a class="outline-btn" href="products.html?category=Succulents">Shop succulents</a>
+          </div>
+        </div>
+        <aside class="hero-badge">
+          <span>Pure Plant Collection</span>
+          <strong>12 Living Species</strong>
+          <small>named &amp; nurtured</small>
+        </aside>
+      </div>
+    </section>
+
+    <div class="botanical-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-script">Indoor Plants</span> <span class="marquee-dot">✦</span> Monstera Deliciosa</span>
+        <span class="marquee-item"><span class="marquee-script">Succulents</span> <span class="marquee-dot">✦</span> Echeveria &amp; Jade</span>
+        <span class="marquee-item"><span class="marquee-script">Air Purifying</span> <span class="marquee-dot">✦</span> Snake &amp; ZZ Plants</span>
+        <span class="marquee-item"><span class="marquee-script">Statement Trees</span> <span class="marquee-dot">✦</span> Fiddle Leaf Fig</span>
+        <span class="marquee-item"><span class="marquee-script">Flowering Blooms</span> <span class="marquee-dot">✦</span> Peace Lily</span>
+        <span class="marquee-item"><span class="marquee-script">Shubh's Atelier</span> <span class="marquee-dot">✦</span> Curated by Shubham Chourasiya</span>
+        <span class="marquee-item"><span class="marquee-script">Indoor Plants</span> <span class="marquee-dot">✦</span> Monstera Deliciosa</span>
+        <span class="marquee-item"><span class="marquee-script">Succulents</span> <span class="marquee-dot">✦</span> Echeveria &amp; Jade</span>
+        <span class="marquee-item"><span class="marquee-script">Air Purifying</span> <span class="marquee-dot">✦</span> Snake &amp; ZZ Plants</span>
+        <span class="marquee-item"><span class="marquee-script">Statement Trees</span> <span class="marquee-dot">✦</span> Fiddle Leaf Fig</span>
+        <span class="marquee-item"><span class="marquee-script">Flowering Blooms</span> <span class="marquee-dot">✦</span> Peace Lily</span>
+        <span class="marquee-item"><span class="marquee-script">Shubh's Atelier</span> <span class="marquee-dot">✦</span> Curated by Shubham Chourasiya</span>
+      </div>
+    </div>
+
+    <section class="section reveal" id="categories">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Find your natural rhythm</div>
+          <h2>Curated by <em>nature.</em></h2>
+          <p class="section-subtitle">Explore living companions across indoor foliage, sculptural succulents, and tranquil blooms.</p>
+        </div>
+        <span class="script-note">grow at your own pace</span>
+      </div>
+      <div class="category-grid">
+        <div class="category-card" onclick="location.href='products.html?category=Indoor%20Plants'">
+          <img src="images/plants/monstera-deliciosa.jpg" alt="Monstera Deliciosa indoor plant">
+          <span class="category-kicker">01 · Everyday green</span>
+          <h3>Indoor Plants</h3>
+          <span class="cat-script">leafy serenity</span>
+        </div>
+        <div class="category-card" onclick="location.href='products.html?category=Succulents'">
+          <img src="images/plants/echeveria-elegans.jpg" alt="Echeveria Elegans succulent">
+          <span class="category-kicker">02 · Sunlit jewels</span>
+          <h3>Succulents</h3>
+          <span class="cat-script">sculpted by light</span>
+        </div>
+        <div class="category-card" onclick="location.href='products.html?category=Statement%20Plants'">
+          <img src="images/plants/fiddle-leaf-fig.jpg" alt="Fiddle Leaf Fig statement plant">
+          <span class="category-kicker">03 · Living presence</span>
+          <h3>Statement Plants</h3>
+          <span class="cat-script">graceful stature</span>
+        </div>
+        <div class="category-card" onclick="location.href='products.html?category=Air%20Purifying'">
+          <img src="images/plants/snake-plant.jpg" alt="Snake Plant air purifying">
+          <span class="category-kicker">04 · Effortless calm</span>
+          <h3>Air Purifying</h3>
+          <span class="cat-script">breathe easy</span>
+        </div>
+        <div class="category-card" onclick="location.href='products.html?category=Flowering%20Plants'">
+          <img src="images/plants/peace-lily.jpg" alt="Peace Lily flowering plant">
+          <span class="category-kicker">05 · Botanical blooms</span>
+          <h3>Flowering Plants</h3>
+          <span class="cat-script">ivory grace</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="featured">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The greenhouse edit</div>
+          <h2>Little things that <em>grow on you.</em></h2>
+          <p class="section-subtitle">Click any plant card for sunlight, watering, and botanical notes—or filter by category.</p>
+        </div>
+        <a class="outline-btn" href="products.html">View all 12 plants ↗</a>
+      </div>
+      <div class="category-pills" aria-label="Quick category filter">
+        <button class="cat-pill active" type="button" data-cat="all">All Plants</button>
+        <button class="cat-pill" type="button" data-cat="Indoor Plants">Indoor Plants</button>
+        <button class="cat-pill" type="button" data-cat="Succulents">Succulents</button>
+        <button class="cat-pill" type="button" data-cat="Statement Plants">Statement Plants</button>
+        <button class="cat-pill" type="button" data-cat="Air Purifying">Air Purifying</button>
+        <button class="cat-pill" type="button" data-cat="Flowering Plants">Flowering Plants</button>
+      </div>
+      <div id="productGrid" class="product-grid">
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+    </section>
+
+    <div class="features-strip">
+      <div class="feature">
+        <div class="feature-icon">✧</div>
+        <div><strong>Named with precision</strong><span>Every plant paired with its true botanical identity &amp; care notes.</span></div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">♡</div>
+        <div><strong>Nursery-grown vitality</strong><span>Healthy root systems acclimated for Indian homes and desks.</span></div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⌁</div>
+        <div><strong>Safe botanical delivery</strong><span>Complimentary cushioned transit on every order across Shubh's.</span></div>
+      </div>
+    </div>
+
+    <section class="story-band reveal" id="our-story">
+      <div class="story-image">
+        <img src="images/story-sanctuary.jpg" alt="Lush botanical conservatory filled with thriving plants">
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow">A note from Shubh's greenhouse</div>
+        <h2>Make room<br>for the <em>living.</em></h2>
+        <span class="script-note">let the green find you</span>
+        <p>We believe a living plant changes the rhythm of a room. It softens hurried mornings, teaches quiet patience, and turns sunlit corners into sanctuaries.</p>
+        <a class="outline-btn" href="products.html">Explore all plants ↗</a>
+        <div><span class="story-signature">Shubham Chourasiya</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark">Shubh's</span>
+          <span class="logo-tag">botanicals</span>
+        </a>
+        <div class="footer-tagline">let life take root</div>
+        <p>Thoughtfully grown indoor plants, succulents, and serene foliage for spaces filled with warmth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plant Categories</h4>
+        <div class="footer-links">
+          <a href="products.html?category=Indoor%20Plants">Indoor Plants</a>
+          <a href="products.html?category=Succulents">Succulents</a>
+          <a href="products.html?category=Statement%20Plants">Statement Plants</a>
+          <a href="products.html?category=Air%20Purifying">Air Purifying</a>
+          <a href="products.html?category=Flowering%20Plants">Flowering Plants</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Atelier &amp; Account</h4>
+        <div class="footer-links">
+          <a href="products.html">All Plants</a>
+          <a href="cart.html">Your Basket</a>
+          <a href="orders.html">Order History</a>
+          <a href="login.html">My Account</a>
+          <a href="admin.html" data-admin-link hidden>Studio Admin</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span data-year>2026</span> SHUBH'S BOTANICAL ATELIER · ALL RIGHTS RESERVED.</span>
+      <span class="creator-credit">Curated &amp; Crafted by <span class="creator-name">Shubham Chourasiya</span></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/plants-data.js"></script>
+  <script src="js/store.js"></script>
+</body>
+</html>

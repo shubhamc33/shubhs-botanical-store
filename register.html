@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create Account | Shubh's Botanical Atelier</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">Shubh's</span>
+        <span class="logo-tag">botanicals</span>
+      </a>
+      <nav class="nav-links" style="display:flex">
+        <a href="products.html">The collection</a>
+        <a href="login.html">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-layout">
+    <section class="auth-art">
+      <div class="eyebrow" style="color:#e3d2a9">A new beginning</div>
+      <h2>Let's grow<br>something good.</h2>
+      <p>Make a little room for the plants that make a space feel alive.</p>
+    </section>
+    <section class="auth-card">
+      <div class="eyebrow">Join Shubh's greenhouse</div>
+      <h1>Come grow with us.</h1>
+      <p class="muted">Create an account to save your details and follow your plant deliveries.</p>
+      <form id="registerForm">
+        <label for="registerName">Full name</label>
+        <input id="registerName" required autocomplete="name" placeholder="Your name">
+        <label for="registerEmail">Email address</label>
+        <input id="registerEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+        <label for="registerPhone">Phone number</label>
+        <input id="registerPhone" type="tel" autocomplete="tel" placeholder="Optional">
+        <label for="registerPassword">Create password</label>
+        <input id="registerPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        <button class="primary-btn" type="submit" style="width:100%;margin-top:22px">Create my account →</button>
+        <p id="registerMessage" class="form-message" role="status"></p>
+      </form>
+      <div class="fine-rule"></div>
+      <p class="muted">Already have an account? <a href="login.html" style="color:var(--forest);text-decoration:underline">Sign in</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark">Shubh's</span>
+          <span class="logo-tag">botanicals</span>
+        </a>
+        <div class="footer-tagline">let life take root</div>
+        <p>Thoughtfully grown indoor plants, succulents, and serene foliage for spaces filled with warmth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plant Categories</h4>
+        <div class="footer-links">
+          <a href="products.html?category=Indoor%20Plants">Indoor Plants</a>
+          <a href="products.html?category=Succulents">Succulents</a>
+          <a href="products.html?category=Statement%20Plants">Statement Plants</a>
+          <a href="products.html?category=Air%20Purifying">Air Purifying</a>
+          <a href="products.html?category=Flowering%20Plants">Flowering Plants</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Atelier &amp; Account</h4>
+        <div class="footer-links">
+          <a href="products.html">All Plants</a>
+          <a href="cart.html">Your Basket</a>
+          <a href="orders.html">Order History</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span data-year>2026</span> SHUBH'S BOTANICAL ATELIER · ALL RIGHTS RESERVED.</span>
+      <span class="creator-credit">Curated &amp; Crafted by <span class="creator-name">Shubham Chourasiya</span></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

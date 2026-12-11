@@ -1,0 +1,55 @@
+document.addEventListener('DOMContentLoaded', async () => {
+  const box = document.getElementById('ordersList');
+  if (!box || !requireLogin()) return;
+  const placed = new URLSearchParams(location.search).get('placed');
+  if (placed) toast(`Your plant order #${placed} is confirmed. Thank you!`);
+
+  let orders = [];
+  try {
+    orders = await api('/orders/mine');
+  } catch (error) {
+    if (error.offline) {
+      orders = JSON.parse(localStorage.getItem('shubhsDemoOrders') || '[]');
+    } else {
+      box.innerHTML = `<p class="form-message error">${safe(error.message)}</p>`;
+      return;
+    }
+  }
+
+  if (!orders.length) {
+    box.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">✧</div>
+      <h2>Your story with plants starts here.</h2>
+      <p>Your first botanical delivery from Shubh's is only a few clicks away.</p>
+      <a class="primary-btn" href="products.html">Explore the collection</a>
+    </div>`;
+    return;
+  }
+
+  box.innerHTML = orders.map(o => `<article class="order-card">
+    <div class="order-top">
+      <div>
+        <span class="product-category">SHUBH'S ORDER</span>
+        <h3>Order #${o.order_id}</h3>
+        <div class="muted">${new Date(o.order_date).toLocaleString('en-IN')}</div>
+      </div>
+      <div>
+        <span class="status ${safe(o.order_status)}">${safe(o.order_status)}</span>
+        <span class="status ${safe(o.payment_status)}">${safe(o.payment_status || 'pending')}</span>
+      </div>
+    </div>
+    ${(o.items || []).map((i, index) => `<div class="order-product">
+      <img src="${safe(plantImage({ id: i.product_id, image: i.image_url }))}" alt="${safe(i.product_name)}" onerror="this.onerror=null;this.src='${PLANT_IMAGES[index % PLANT_IMAGES.length]}'">
+      <div>
+        <strong>${safe(i.product_name)}</strong>
+        <div class="muted">${i.quantity} × ${money(i.unit_price)}</div>
+      </div>
+    </div>`).join('')}
+    <div class="summary-line summary-total">
+      <span>Order total</span>
+      <strong>${money(o.total_amount)}</strong>
+    </div>
+    <div class="muted">Deliver to: ${safe(o.shipping_address)}</div>
+    ${o.payment_method === 'cash_on_delivery' ? '<p class="delivery-note">♡ Pay by cash when your plants arrive.</p>' : ''}
+  </article>`).join('');
+});

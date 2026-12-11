@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout | Shubh's Botanical Atelier</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">Shubh's</span>
+        <span class="logo-tag">botanicals</span>
+      </a>
+      <nav class="nav-links" style="display:flex">
+        <a href="cart.html">← Back to basket</a>
+        <a data-account-link href="login.html">My account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">The journey home</div>
+        <h1 class="page-title">A few final <em>details.</em></h1>
+        <p>Where shall we send your new green companions?</p>
+      </div>
+      <span class="script-note">nearly yours</span>
+    </div>
+    <div class="checkout-layout">
+      <section class="form-card">
+        <form id="checkoutForm">
+          <h2 style="font:500 30px var(--serif);margin-top:0;color:var(--forest)">Delivery details</h2>
+          <label for="shippingAddress">Full shipping address</label>
+          <textarea id="shippingAddress" required minlength="10" placeholder="House / flat, street, area, city, state, PIN code"></textarea>
+          <label>Choose how you would like to pay</label>
+          <div class="payment-options">
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="cash_on_delivery" checked> <span><strong>Cash on Delivery</strong><br><small class="muted">Pay when your plants arrive</small></span></label>
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="upi"> <span><strong>UPI</strong><br><small class="muted">Demo payment for project testing</small></span></label>
+            <label class="payment-option"><input type="radio" name="paymentMethod" value="card"> <span><strong>Credit / Debit card</strong><br><small class="muted">Demo payment for project testing</small></span></label>
+          </div>
+          <div class="notice">UPI and card are simulated for this showcase. No real payment will be collected.</div>
+          <button class="primary-btn" type="submit" style="width:100%">Place my order →</button>
+          <p id="checkoutMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+      <aside class="cart-summary">
+        <div class="eyebrow">Your chosen greens</div>
+        <h2 style="font:500 30px var(--serif);margin-top:8px;color:var(--forest)">Order summary</h2>
+        <div id="checkoutSummary"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark">Shubh's</span>
+          <span class="logo-tag">botanicals</span>
+        </a>
+        <div class="footer-tagline">let life take root</div>
+        <p>Thoughtfully grown indoor plants, succulents, and serene foliage for spaces filled with warmth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plant Categories</h4>
+        <div class="footer-links">
+          <a href="products.html?category=Indoor%20Plants">Indoor Plants</a>
+          <a href="products.html?category=Succulents">Succulents</a>
+          <a href="products.html?category=Statement%20Plants">Statement Plants</a>
+          <a href="products.html?category=Air%20Purifying">Air Purifying</a>
+          <a href="products.html?category=Flowering%20Plants">Flowering Plants</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Atelier &amp; Account</h4>
+        <div class="footer-links">
+          <a href="products.html">All Plants</a>
+          <a href="orders.html">Order History</a>
+          <a href="login.html">My Account</a>
+          <a href="admin.html" data-admin-link hidden>Studio Admin</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span data-year>2026</span> SHUBH'S BOTANICAL ATELIER · ALL RIGHTS RESERVED.</span>
+      <span class="creator-credit">Curated &amp; Crafted by <span class="creator-name">Shubham Chourasiya</span></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

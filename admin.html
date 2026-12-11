@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shubh's Studio | Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">Shubh's</span>
+        <span class="logo-tag">botanicals</span>
+      </a>
+      <nav class="nav-links" style="display:flex">
+        <a href="index.html">View store ↗</a>
+        <a data-logout href="#">Sign out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="logo" href="admin.html">
+        <span class="logo-mark">Shubh's</span>
+        <span class="logo-tag">studio</span>
+      </a>
+      <div class="eyebrow" style="margin-bottom:14px;color:#d7c49b">THE GREENHOUSE</div>
+      <nav class="admin-nav">
+        <button class="active" data-tab="overview">◫ Overview</button>
+        <button data-tab="products">▦ Plants</button>
+        <button data-tab="orders">▤ Orders</button>
+        <button data-tab="customers">♙ Customers</button>
+      </nav>
+    </aside>
+    <section class="admin-main">
+      <div class="admin-section active" id="overviewSection">
+        <div class="eyebrow">SHUBH'S BOTANICAL ATELIER · OVERVIEW</div>
+        <h1>Welcome to the studio.</h1>
+        <p class="muted">A quiet overview of your growing botanical business.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><span>Plants in collection</span><strong id="adminProductCount">—</strong></div>
+          <div class="stat-card"><span>Total orders</span><strong id="adminOrderCount">—</strong></div>
+          <div class="stat-card"><span>Total sales</span><strong id="adminSales">—</strong></div>
+          <div class="stat-card"><span>Customers</span><strong id="adminCustomerCount">—</strong></div>
+        </div>
+        <div class="panel">
+          <h2 style="font:600 24px var(--serif);margin-top:0">Recent plant orders</h2>
+          <div id="recentOrders"></div>
+        </div>
+      </div>
+      <div class="admin-section" id="productsSection">
+        <div class="eyebrow">Inventory</div>
+        <h1>Plants</h1>
+        <p class="muted">Add living plants and keep stock details up to date.</p>
+        <form id="adminProductForm" class="panel" style="margin-top:20px">
+          <h2 style="font:600 22px var(--serif);margin-top:0">Add a plant</h2>
+          <div class="admin-form-grid">
+            <div><label>Plant name</label><input id="adminProductName" required></div>
+            <div><label>Category</label><select id="adminProductCategory" required></select></div>
+            <div><label>Price (₹)</label><input id="adminProductPrice" type="number" min="1" step="0.01" required></div>
+            <div><label>Stock quantity</label><input id="adminProductStock" type="number" min="0" step="1" required></div>
+            <div class="wide"><label>Plant care &amp; description</label><textarea id="adminProductDescription"></textarea></div>
+            <div class="wide"><label>Plant image URL</label><input id="adminProductImage" placeholder="images/plants/..."></div>
+          </div>
+          <button class="primary-btn" style="margin-top:18px">Add plant</button>
+          <p id="adminMessage" class="form-message"></p>
+        </form>
+        <div id="adminProductList" class="admin-table-wrap"></div>
+      </div>
+      <div class="admin-section" id="ordersSection">
+        <div class="eyebrow">Fulfilment</div>
+        <h1>Orders</h1>
+        <p class="muted">Review purchases and update their status.</p>
+        <div id="adminOrdersList" class="admin-table-wrap"></div>
+      </div>
+      <div class="admin-section" id="customersSection">
+        <div class="eyebrow">Community</div>
+        <h1>Customers</h1>
+        <p class="muted">Your growing community of plant lovers.</p>
+        <div id="adminCustomersList" class="admin-table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
