@@ -21,7 +21,7 @@ const PLANT_IMAGES = [
 
 function plantImage(product) {
   const raw = String(product?.image_url ?? product?.image ?? '').trim();
-  if (raw && !/placehold\.co|via\.placeholder|unsplash\.com/i.test(raw)) return raw;
+  if (raw && !/placehold\.co|via\.placeholder/i.test(raw)) return raw;
   const id = Number(product?.product_id ?? product?.id ?? 1);
   return PLANT_IMAGES[Math.abs(id - 1) % PLANT_IMAGES.length];
 }
