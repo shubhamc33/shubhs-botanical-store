@@ -26,7 +26,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  box.innerHTML = orders.map(o => `<article class="order-card">
+  const STAGES = [
+    { key: 'pending', label: 'Order placed' },
+    { key: 'confirmed', label: 'Order confirmed' },
+    { key: 'processing', label: 'Processing' },
+    { key: 'shipped', label: 'Shipped' },
+    { key: 'out_for_delivery', label: 'Out for delivery' },
+    { key: 'delivered', label: 'Delivered' }
+  ];
+
+  box.innerHTML = orders.map(o => {
+    const idx = STAGES.findIndex(s => s.key === o.order_status);
+    const tracking = o.order_status === 'cancelled'
+      ? '<p class="form-message error">This order was cancelled.</p>'
+      : `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:12px 0">${STAGES.map((s, i) => `<div style="text-align:center;padding:6px 4px;border-radius:8px;font-size:11px;font-weight:600;background:${i < idx ? 'var(--forest)' : i === idx ? 'var(--gold)' : 'var(--sage-light)'};color:${i < idx ? '#fff' : 'var(--ink)'}">${s.label}</div>`).join('')}</div>`;
+    return `<article class="order-card">
     <div class="order-top">
       <div>
         <span class="product-category">SHUBH'S ORDER</span>
@@ -38,6 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <span class="status ${safe(o.payment_status)}">${safe(o.payment_status || 'pending')}</span>
       </div>
     </div>
+    ${tracking}
     ${(o.items || []).map((i, index) => `<div class="order-product">
       <img src="${safe(plantImage({ id: i.product_id, image: i.image_url }))}" alt="${safe(i.product_name)}" onerror="this.onerror=null;this.src='${PLANT_IMAGES[index % PLANT_IMAGES.length]}'">
       <div>
