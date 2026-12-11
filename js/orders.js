@@ -35,7 +35,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     { key: 'delivered', label: 'Delivered' }
   ];
 
-  box.innerHTML = orders.map(o => {
+  const banner = placed
+    ? `<div class="panel" style="margin-bottom:22px;border:1.5px solid var(--forest);background:var(--sage-light)">
+        <div class="eyebrow">Order Confirmed</div>
+        <h2 style="font:600 28px/1.15 var(--serif);margin:6px 0;color:var(--forest)">Thank you! Order #${safe(placed)} is confirmed.</h2>
+        <p class="muted" style="margin:0">Your living plants are being prepared for cushioned botanical delivery. Track your order status below.</p>
+      </div>`
+    : '';
+
+  box.innerHTML = banner + orders.map(o => {
     const idx = STAGES.findIndex(s => s.key === o.order_status);
     const tracking = o.order_status === 'cancelled'
       ? '<p class="form-message error">This order was cancelled.</p>'
