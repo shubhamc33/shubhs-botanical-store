@@ -179,6 +179,7 @@ async function updateOrderStatus(id, status) {
   try {
     await api(`/admin/orders/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) });
     toast('Order status updated.');
+    await loadAdminOrders();
     await loadAdminDashboard();
   } catch (e) {
     toast(e.message);
