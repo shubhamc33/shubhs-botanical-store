@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Plant Care Guide | Shubh's Botanical Atelier</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">Shubh's</span>
+        <span class="logo-tag">botanicals</span>
+      </a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu">☰</button>
+      <nav class="nav-links">
+        <a href="products.html">The collection</a>
+        <a href="care-guide.html">Care guide</a>
+        <a href="gifts.html">Gifts</a>
+        <a href="spaces.html">Shop by space</a>
+        <a href="orders.html">Orders</a>
+        <a data-account-link href="login.html">My account</a>
+        <a data-admin-link href="admin.html" hidden>Studio</a>
+        <a class="cart-pill" href="cart.html">Basket (<span data-cart-count>0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">Botanical Care Atelier</div>
+        <h1 class="page-title">Plant Care <em>Guide.</em></h1>
+        <p>Sunlight, watering, soil, humidity, common mistakes, and seasonal care for every plant in our greenhouse.</p>
+      </div>
+      <span class="script-note">tend with patience</span>
+    </div>
+
+    <div class="toolbar">
+      <select id="careDifficulty" aria-label="Filter by difficulty">
+        <option value="all">All care levels</option>
+        <option value="Effortless">Effortless</option>
+        <option value="Easy">Easy</option>
+        <option value="Moderate">Moderate</option>
+      </select>
+      <input id="careSearch" placeholder="Search plant care by name or botanical name…">
+    </div>
+
+    <div id="careGuideList" style="display:grid;gap:20px"></div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark">Shubh's</span>
+          <span class="logo-tag">botanicals</span>
+        </a>
+        <div class="footer-tagline">let life take root</div>
+        <p>Thoughtfully grown indoor plants, succulents, and serene foliage for spaces filled with warmth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <div class="footer-links">
+          <a href="products.html">All 30 Plants</a>
+          <a href="care-guide.html">Plant Care Guide</a>
+          <a href="gifts.html">Gift Collection</a>
+          <a href="spaces.html">Shop by Space</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Atelier &amp; Account</h4>
+        <div class="footer-links">
+          <a href="cart.html">Your Basket</a>
+          <a href="orders.html">Order History</a>
+          <a href="login.html">My Account</a>
+          <a href="admin.html" data-admin-link hidden>Studio Admin</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span data-year>2026</span> SHUBH'S BOTANICAL ATELIER · ALL RIGHTS RESERVED.</span>
+      <span class="creator-credit">Curated &amp; Crafted by <span class="creator-name">Shubham Chourasiya</span></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/plants-data.js"></script>
+  <script>
+    let carePlants = [];
+    function renderCare() {
+      const q = (document.getElementById('careSearch')?.value || '').toLowerCase().trim();
+      const diff = document.getElementById('careDifficulty')?.value || 'all';
+      const list = carePlants.filter(p => {
+        const text = `${p.product_name} ${p.botanical_name || ''}`.toLowerCase();
+        const level = p.care_level || p.difficulty || 'Easy';
+        return (!q || text.includes(q)) && (diff === 'all' || level.toLowerCase() === diff.toLowerCase());
+      });
+      document.getElementById('careGuideList').innerHTML = list.map(p => `
+        <article class="panel" style="display:grid;grid-template-columns:140px 1fr;gap:22px;align-items:start">
+          <img src="${safe(plantImage(p))}" alt="${safe(p.product_name)}" style="width:140px;height:160px;object-fit:cover;border-radius:14px">
+          <div>
+            <div class="eyebrow">${safe(p.care_level || p.difficulty || 'Easy')} Care</div>
+            <h2 style="font:600 26px/1.15 var(--serif);margin:4px 0;color:var(--forest)">${safe(p.product_name)}</h2>
+            <div class="botanical-latin">${safe(p.botanical_name || '')}</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0;font-size:13px">
+              <div><strong>☀ Sunlight:</strong> ${safe(p.light || p.sunlight || 'Bright indirect')}</div>
+              <div><strong>💧 Watering:</strong> ${safe(p.water || p.watering || 'Weekly')}</div>
+              <div><strong>🪴 Soil:</strong> ${safe(p.soil || 'Well-draining mix')}</div>
+              <div><strong>💨 Humidity:</strong> ${safe(p.humidity || 'Moderate')}</div>
+            </div>
+            ${p.common_mistakes ? `<p style="font-size:13px;margin:6px 0 4px;color:var(--red)"><strong>Avoid:</strong> ${safe(p.common_mistakes)}</p>` : ''}
+            ${p.seasonal_tips ? `<p style="font-size:13px;margin:0;color:var(--muted)"><strong>Seasonal tip:</strong> ${safe(p.seasonal_tips)}</p>` : ''}
+          </div>
+        </article>`).join('') || '<p class="muted">No matching plants found.</p>';
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await api('/products');
+        carePlants = Array.isArray(res) && res.length ? res : SHUBHS_PLANTS;
+      } catch {
+        carePlants = SHUBHS_PLANTS;
+      }
+      renderCare();
+      document.getElementById('careSearch')?.addEventListener('input', renderCare);
+      document.getElementById('careDifficulty')?.addEventListener('change', renderCare);
+    });
+  </script>
+</body>
+</html>

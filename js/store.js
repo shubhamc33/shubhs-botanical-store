@@ -10,11 +10,17 @@ function enrichPlant(p) {
   return {
     ...match,
     ...p,
-    image_url: match.image_url,
+    image_url: p.image_url || match.image_url,
     botanical_name: p.botanical_name || match.botanical_name,
-    light: p.light || match.light,
-    water: p.water || match.water,
-    care_level: p.care_level || match.care_level
+    light: p.light || p.sunlight || match.light,
+    water: p.water || p.watering || match.water,
+    care_level: p.care_level || p.difficulty || match.care_level,
+    soil: p.soil || match.soil,
+    humidity: p.humidity || match.humidity,
+    common_mistakes: p.common_mistakes || match.common_mistakes,
+    seasonal_tips: p.seasonal_tips || match.seasonal_tips,
+    gift_collections: p.gift_collections || match.gift_collections,
+    space_categories: p.space_categories || match.space_categories
   };
 }
 
@@ -94,6 +100,7 @@ function ensurePlantModal() {
           <div class="modal-care-item"><span>Watering</span><strong id="modalPlantWater"></strong></div>
           <div class="modal-care-item"><span>Care Level</span><strong id="modalPlantCare"></strong></div>
         </div>
+        <div id="modalExtraCare" style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:10px"></div>
       </div>
       <div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px">
@@ -120,9 +127,18 @@ function openPlantModal(id) {
   document.getElementById('modalPlantName').textContent = p.product_name;
   document.getElementById('modalPlantLatin').textContent = p.botanical_name || '';
   document.getElementById('modalPlantDesc').textContent = p.description || '';
-  document.getElementById('modalPlantLight').textContent = p.light || 'Bright indirect';
-  document.getElementById('modalPlantWater').textContent = p.water || 'Weekly';
-  document.getElementById('modalPlantCare').textContent = p.care_level || 'Easy';
+  document.getElementById('modalPlantLight').textContent = p.light || p.sunlight || 'Bright indirect';
+  document.getElementById('modalPlantWater').textContent = p.water || p.watering || 'Weekly';
+  document.getElementById('modalPlantCare').textContent = p.care_level || p.difficulty || 'Easy';
+  const extra = document.getElementById('modalExtraCare');
+  if (extra) {
+    extra.innerHTML = [
+      p.soil ? `<div><strong>Soil:</strong> ${safe(p.soil)}</div>` : '',
+      p.humidity ? `<div><strong>Humidity:</strong> ${safe(p.humidity)}</div>` : '',
+      p.common_mistakes ? `<div><strong>Avoid:</strong> ${safe(p.common_mistakes)}</div>` : '',
+      p.seasonal_tips ? `<div><strong>Seasonal tip:</strong> ${safe(p.seasonal_tips)}</div>` : ''
+    ].join('');
+  }
   document.getElementById('modalPlantPrice').textContent = money(p.price);
   document.getElementById('modalPlantStock').textContent = Number(p.stock) > 0 ? `${p.stock} in nursery` : 'Sold out';
   const btn = document.getElementById('modalAddBtn');

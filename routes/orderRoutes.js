@@ -1,7 +1,14 @@
 const express = require('express');
+const crypto = require('crypto');
 const db = require('../config/db');
 const { authRequired } = require('../middleware/auth');
 const router = express.Router();
+
+function generateOrderNumber() {
+  const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const randPart = crypto.randomBytes(3).toString('hex').toUpperCase();
+  return `SHB-${datePart}-${randPart}`;
+}
 
 router.post('/', authRequired, async (req, res) => {
   const address = String(req.body.shipping_address || '').trim();
@@ -59,9 +66,10 @@ router.post('/', authRequired, async (req, res) => {
     }
 
     const orderStatus = 'confirmed';
+    const orderNumber = generateOrderNumber();
     const [orderResult] = await connection.execute(
-      'INSERT INTO orders (user_id, total_amount, shipping_address, order_status, gift_wrap, gift_message) VALUES (?, ?, ?, ?, ?, ?)',
-      [req.user.id, total.toFixed(2), address, orderStatus, giftWrap ? 1 : 0, giftMessage]
+      'INSERT INTO orders (order_number, user_id, total_amount, shipping_address, order_status, gift_wrap, gift_message) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [orderNumber, req.user.id, total.toFixed(2), address, orderStatus, giftWrap ? 1 : 0, giftMessage]
     );
     const orderId = orderResult.insertId;
 
@@ -85,6 +93,7 @@ router.post('/', authRequired, async (req, res) => {
     res.status(201).json({
       message: 'Your Cash on Delivery order is confirmed.',
       order_id: orderId,
+      order_number: orderNumber,
       total_amount: Number(total.toFixed(2)),
       payment_method: method,
       payment_status: 'pending',
@@ -109,7 +118,7 @@ router.post('/', authRequired, async (req, res) => {
 router.get('/mine', authRequired, async (req, res) => {
   try {
     const [orders] = await db.execute(
-      `SELECT o.order_id, o.total_amount, o.shipping_address, o.order_status, o.order_date,
+      `SELECT o.order_id, o.order_number, o.total_amount, o.shipping_address, o.order_status, o.order_date,
               o.gift_wrap, o.gift_message, p.payment_method, p.payment_status
        FROM orders o
        LEFT JOIN payments p ON p.order_id = o.order_id

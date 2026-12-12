@@ -214,7 +214,7 @@ const SHUBHS_PLANTS = [
     seasonal_tips: 'Pinch back leggy stems in monsoon.',
     gift_collections: 'Birthday plant gifts,Beginner-friendly plant gifts', space_categories: 'Bedroom,Study room,Small apartments',
     description: 'Velvety arrowhead leaves blushed in soft rose-pink and sage. Compact and easy to style.',
-    image_url: 'https://images.unsplash.com/photo-1622547748225-3fc4abd2cca0?auto=format&fit=crop&w=800&q=80'
+    image_url: 'images/plants/syngonium-pink.jpg'
   },
   {
     product_id: 20, category_id: 4, category_name: 'Air Purifying',
@@ -247,7 +247,7 @@ const SHUBHS_PLANTS = [
     seasonal_tips: 'Reduce watering in winter; keep above 15°C.',
     gift_collections: 'Office gifts,Birthday plant gifts', space_categories: 'Office,Living room,Bedroom',
     description: 'Glossy dark-green leaves rimmed in vibrant botanical crimson for low-light rooms.',
-    image_url: 'https://images.unsplash.com/photo-1632207691143-643e2a999361?auto=format&fit=crop&w=800&q=80'
+    image_url: 'images/plants/aglaonema-lipstick.jpg'
   },
   {
     product_id: 23, category_id: 3, category_name: 'Statement Plants',
@@ -291,7 +291,7 @@ const SHUBHS_PLANTS = [
     seasonal_tips: 'Cooler night temperatures in winter trigger new flower spikes.',
     gift_collections: 'Premium plant collections,Birthday plant gifts,Housewarming gifts', space_categories: 'Living room,Bedroom',
     description: 'Sculptural moth orchid with arching stems of porcelain-white and blush blooms.',
-    image_url: 'https://images.unsplash.com/photo-1566938064504-a379175168b3?auto=format&fit=crop&w=800&q=80'
+    image_url: 'images/plants/orchid-phalaenopsis.jpg'
   },
   {
     product_id: 27, category_id: 3, category_name: 'Statement Plants',
@@ -302,7 +302,7 @@ const SHUBHS_PLANTS = [
     seasonal_tips: 'Clean leaves gently with a damp cloth.',
     gift_collections: 'Housewarming gifts,Premium plant collections', space_categories: 'Living room,Office',
     description: 'Deep wine-burgundy glossy leaves that bring rich moody contrast to warm ivory rooms.',
-    image_url: 'https://images.unsplash.com/photo-1616690248297-1ec5399bf2b3?auto=format&fit=crop&w=800&q=80'
+    image_url: 'images/plants/rubber-plant-burgundy.jpg'
   },
   {
     product_id: 28, category_id: 3, category_name: 'Statement Plants',

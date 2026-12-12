@@ -35,6 +35,14 @@
           <h2 style="font:500 30px var(--serif);margin-top:0;color:var(--forest)">Delivery details</h2>
           <label for="shippingAddress">Full shipping address</label>
           <textarea id="shippingAddress" required minlength="10" placeholder="House / flat, street, area, city, state, PIN code"></textarea>
+          <label style="display:flex;align-items:center;gap:10px;margin:6px 0 14px;cursor:pointer">
+            <input id="giftWrapCheckbox" type="checkbox" style="width:auto;margin:0">
+            <span>Add signature botanical gift wrapping &amp; card (+₹149)</span>
+          </label>
+          <div id="giftMessageRow" hidden>
+            <label for="giftMessageInput">Handwritten gift note (optional)</label>
+            <input id="giftMessageInput" placeholder="Write a warm message for the recipient…">
+          </div>
           <label>Choose how you would like to pay</label>
           <div class="payment-options">
             <label class="payment-option"><input type="radio" name="paymentMethod" value="cash_on_delivery" checked> <span><strong>Cash on Delivery</strong><br><small class="muted">Pay when your plants arrive</small></span></label>

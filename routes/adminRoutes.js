@@ -138,7 +138,7 @@ router.delete('/categories/:id', async (req, res) => {
 router.get('/orders', async (req, res) => {
   try {
     const [rows] = await db.query(
-      `SELECT o.order_id, o.total_amount, o.order_status, o.order_date, o.shipping_address, o.gift_wrap, o.gift_message,
+      `SELECT o.order_id, o.order_number, o.total_amount, o.order_status, o.order_date, o.shipping_address, o.gift_wrap, o.gift_message,
               u.name, u.email, p.payment_method, p.payment_status
        FROM orders o
        JOIN users u ON u.user_id = o.user_id

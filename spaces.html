@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shop by Space | Shubh's Botanical Atelier</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="navbar">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">Shubh's</span>
+        <span class="logo-tag">botanicals</span>
+      </a>
+      <button class="menu-toggle" data-menu-toggle aria-label="Open menu">☰</button>
+      <nav class="nav-links">
+        <a href="products.html">The collection</a>
+        <a href="care-guide.html">Care guide</a>
+        <a href="gifts.html">Gifts</a>
+        <a href="spaces.html">Shop by space</a>
+        <a href="orders.html">Orders</a>
+        <a data-account-link href="login.html">My account</a>
+        <a class="cart-pill" href="cart.html">Basket (<span data-cart-count>0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">Matched to Light &amp; Room</div>
+        <h1 class="page-title">Shop by <em>Space.</em></h1>
+        <p>Discover living plants tailored to your room's natural light and available space.</p>
+      </div>
+      <span class="script-note">every corner deserves green</span>
+    </div>
+
+    <div class="category-pills" id="spacePills">
+      <button class="cat-pill active" data-space="Living room">Living room</button>
+      <button class="cat-pill" data-space="Bedroom">Bedroom</button>
+      <button class="cat-pill" data-space="Office">Office</button>
+      <button class="cat-pill" data-space="Balcony">Balcony</button>
+      <button class="cat-pill" data-space="Study room">Study room</button>
+      <button class="cat-pill" data-space="Small apartments">Small apartments</button>
+    </div>
+
+    <div id="spaceGrid" class="product-grid"></div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark">Shubh's</span>
+          <span class="logo-tag">botanicals</span>
+        </a>
+        <div class="footer-tagline">let life take root</div>
+        <p>Thoughtfully grown indoor plants, succulents, and serene foliage for spaces filled with warmth.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <div class="footer-links">
+          <a href="products.html">All 30 Plants</a>
+          <a href="care-guide.html">Plant Care Guide</a>
+          <a href="gifts.html">Gift Collection</a>
+          <a href="spaces.html">Shop by Space</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Atelier &amp; Account</h4>
+        <div class="footer-links">
+          <a href="cart.html">Your Basket</a>
+          <a href="orders.html">Order History</a>
+          <a href="login.html">My Account</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span data-year>2026</span> SHUBH'S BOTANICAL ATELIER · ALL RIGHTS RESERVED.</span>
+      <span class="creator-credit">Curated &amp; Crafted by <span class="creator-name">Shubham Chourasiya</span></span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/plants-data.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    function renderSpace(space) {
+      const list = storeProducts.filter(p => (p.space_categories || '').toLowerCase().includes(space.toLowerCase()));
+      document.getElementById('spaceGrid').innerHTML = list.map(productCard).join('') || '<p class="muted">No plants matched this space.</p>';
+    }
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await api('/products');
+        storeProducts = (Array.isArray(res) && res.length ? res : SHUBHS_PLANTS).map(enrichPlant);
+      } catch {
+        storeProducts = [...SHUBHS_PLANTS];
+      }
+      renderSpace('Living room');
+      document.querySelectorAll('#spacePills .cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#spacePills .cat-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderSpace(btn.dataset.space);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
