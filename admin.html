@@ -29,52 +29,95 @@
       <div class="eyebrow" style="margin-bottom:14px;color:#d7c49b">THE GREENHOUSE</div>
       <nav class="admin-nav">
         <button class="active" data-tab="overview">◫ Overview</button>
-        <button data-tab="products">▦ Plants</button>
+        <button data-tab="products">▦ Plants &amp; Care</button>
+        <button data-tab="categories">◈ Categories</button>
         <button data-tab="orders">▤ Orders</button>
         <button data-tab="customers">♙ Customers</button>
       </nav>
     </aside>
+
     <section class="admin-main">
       <div class="admin-section active" id="overviewSection">
         <div class="eyebrow">SHUBH'S BOTANICAL ATELIER · OVERVIEW</div>
         <h1>Welcome to the studio.</h1>
-        <p class="muted">A quiet overview of your growing botanical business.</p>
+        <p class="muted">Live inventory, stock alerts, and order performance across your greenhouse.</p>
         <div class="stats-grid">
           <div class="stat-card"><span>Plants in collection</span><strong id="adminProductCount">—</strong></div>
+          <div class="stat-card"><span>Total stock units</span><strong id="adminStockCount">—</strong></div>
           <div class="stat-card"><span>Total orders</span><strong id="adminOrderCount">—</strong></div>
           <div class="stat-card"><span>Total sales</span><strong id="adminSales">—</strong></div>
           <div class="stat-card"><span>Customers</span><strong id="adminCustomerCount">—</strong></div>
+          <div class="stat-card"><span>Low stock (≤5)</span><strong id="adminLowStockCount">—</strong></div>
+          <div class="stat-card"><span>Out of stock</span><strong id="adminOutStockCount">—</strong></div>
+        </div>
+        <div id="stockAlertsBox" class="panel" style="margin-bottom:20px" hidden>
+          <h2 style="font:600 22px var(--serif);margin-top:0">Stock Alerts</h2>
+          <div id="stockAlertsList"></div>
         </div>
         <div class="panel">
           <h2 style="font:600 24px var(--serif);margin-top:0">Recent plant orders</h2>
           <div id="recentOrders"></div>
         </div>
       </div>
+
       <div class="admin-section" id="productsSection">
-        <div class="eyebrow">Inventory</div>
-        <h1>Plants</h1>
-        <p class="muted">Add living plants and keep stock details up to date.</p>
+        <div class="eyebrow">Inventory &amp; Care Editor</div>
+        <h1>Plants &amp; Care Guide</h1>
+        <p class="muted">Add or edit plants, botanical names, care guides, gift collections, and shop-by-space tags.</p>
         <form id="adminProductForm" class="panel" style="margin-top:20px">
-          <h2 style="font:600 22px var(--serif);margin-top:0">Add a plant</h2>
+          <h2 id="plantFormTitle" style="font:600 22px var(--serif);margin-top:0">Add a plant</h2>
+          <input type="hidden" id="editingProductId">
           <div class="admin-form-grid">
             <div><label>Plant name</label><input id="adminProductName" required></div>
+            <div><label>Botanical name</label><input id="adminProductBotanical" placeholder="e.g. Monstera deliciosa"></div>
             <div><label>Category</label><select id="adminProductCategory" required></select></div>
             <div><label>Price (₹)</label><input id="adminProductPrice" type="number" min="1" step="0.01" required></div>
             <div><label>Stock quantity</label><input id="adminProductStock" type="number" min="0" step="1" required></div>
-            <div class="wide"><label>Plant care &amp; description</label><textarea id="adminProductDescription"></textarea></div>
-            <div class="wide"><label>Plant image URL</label><input id="adminProductImage" placeholder="images/plants/..."></div>
+            <div><label>Plant image URL</label><input id="adminProductImage" placeholder="images/plants/..."></div>
+            <div><label>Sunlight</label><input id="adminProductSunlight" placeholder="Bright indirect light"></div>
+            <div><label>Watering frequency</label><input id="adminProductWatering" placeholder="Every 7–10 days"></div>
+            <div><label>Soil requirements</label><input id="adminProductSoil" placeholder="Well-draining potting mix"></div>
+            <div><label>Humidity</label><input id="adminProductHumidity" placeholder="Medium (50–65%)"></div>
+            <div><label>Care difficulty</label><select id="adminProductDifficulty"><option value="Effortless">Effortless</option><option value="Easy">Easy</option><option value="Moderate">Moderate</option></select></div>
+            <div><label>Gift collections (comma-separated)</label><input id="adminProductGifts" placeholder="Housewarming gifts, Birthday plant gifts"></div>
+            <div class="wide"><label>Shop by space (comma-separated)</label><input id="adminProductSpaces" placeholder="Living room, Bedroom, Office, Balcony"></div>
+            <div class="wide"><label>Description</label><textarea id="adminProductDescription"></textarea></div>
+            <div class="wide"><label>Common care mistakes</label><input id="adminProductMistakes" placeholder="Overwatering in heavy soil..."></div>
+            <div class="wide"><label>Seasonal care tips</label><input id="adminProductSeasonal" placeholder="Reduce watering in winter..."></div>
           </div>
-          <button class="primary-btn" style="margin-top:18px">Add plant</button>
+          <div style="display:flex;gap:10px;margin-top:18px">
+            <button class="primary-btn" id="plantFormSubmit" type="submit">Add plant</button>
+            <button class="outline-btn" id="plantFormCancel" type="button" hidden>Cancel edit</button>
+          </div>
           <p id="adminMessage" class="form-message"></p>
         </form>
+        <div class="toolbar" style="margin-top:20px">
+          <input id="adminProductSearch" placeholder="Search plants by name, botanical name, or category…">
+        </div>
         <div id="adminProductList" class="admin-table-wrap"></div>
       </div>
+
+      <div class="admin-section" id="categoriesSection">
+        <div class="eyebrow">Taxonomy</div>
+        <h1>Categories</h1>
+        <p class="muted">Manage botanical categories across the store.</p>
+        <form id="adminCategoryForm" class="panel" style="display:flex;gap:12px;max-width:460px;margin-top:20px">
+          <input id="newCategoryName" placeholder="New category name" required style="margin:0">
+          <button class="primary-btn" type="submit">Add</button>
+        </form>
+        <div id="adminCategoriesList" class="admin-table-wrap"></div>
+      </div>
+
       <div class="admin-section" id="ordersSection">
         <div class="eyebrow">Fulfilment</div>
         <h1>Orders</h1>
-        <p class="muted">Review purchases and update their status.</p>
+        <p class="muted">Search purchases and update live order tracking status.</p>
+        <div class="toolbar" style="margin-top:16px">
+          <input id="adminOrderSearch" placeholder="Search by order number, customer name, email, or status…">
+        </div>
         <div id="adminOrdersList" class="admin-table-wrap"></div>
       </div>
+
       <div class="admin-section" id="customersSection">
         <div class="eyebrow">Community</div>
         <h1>Customers</h1>
