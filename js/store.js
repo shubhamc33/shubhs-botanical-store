@@ -167,8 +167,10 @@ async function loadProducts() {
   }
   const chosen = new URLSearchParams(location.search).get('category');
   if (chosen) {
-    const select = document.getElementById('productCategory') || document.getElementById('categoryFilter');
-    if (select) select.value = chosen;
+    ['productCategory', 'categoryFilter'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = chosen;
+    });
     setActiveCategoryPill(chosen);
     searchProducts();
   } else {
