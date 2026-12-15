@@ -61,6 +61,45 @@ router.post('/login', async (req, res) => {
   }
 });
 
+router.get('/google-config', (req, res) => {
+  const clientId = String(process.env.GOOGLE_CLIENT_ID || '').trim();
+  res.json({ enabled: Boolean(clientId), clientId });
+});
+
+router.post('/google', async (req, res) => {
+  try {
+    const clientId = String(process.env.GOOGLE_CLIENT_ID || '').trim();
+    const idToken = String(req.body.credential || '').trim();
+    if (!clientId) return res.status(503).json({ message: 'Google Sign-In is not configured.' });
+    if (!idToken) return res.status(400).json({ message: 'Missing Google credential.' });
+
+    const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+    const payload = await verifyRes.json().catch(() => ({}));
+    if (!verifyRes.ok || payload.aud !== clientId || payload.email_verified !== 'true' || !payload.email) {
+      return res.status(401).json({ message: 'Invalid or expired Google credential.' });
+    }
+
+    const email = String(payload.email).trim().toLowerCase();
+    const name = String(payload.name || email.split('@')[0]).trim().slice(0, 100);
+    const [existing] = await db.execute('SELECT user_id, name, email, role FROM users WHERE email = ?', [email]);
+    let user;
+    if (existing.length) {
+      user = existing[0];
+    } else {
+      const randomPass = crypto.randomBytes(24).toString('hex');
+      const [result] = await db.execute(
+        'INSERT INTO users (name, email, password_hash, phone, role) VALUES (?, ?, ?, ?, ?)',
+        [name, email, hashPassword(randomPass), null, 'customer']
+      );
+      user = { user_id: result.insertId, name, email, role: 'customer' };
+    }
+    res.json({ message: 'Signed in with Google.', token: issueToken(user), user });
+  } catch (error) {
+    console.error('Google auth error:', error.message);
+    res.status(500).json({ message: 'Unable to sign in with Google.' });
+  }
+});
+
 router.get('/me', authRequired, async (req, res) => {
   try {
     const [rows] = await db.execute('SELECT user_id, name, email, phone, role, created_at FROM users WHERE user_id = ?', [req.user.id]);
