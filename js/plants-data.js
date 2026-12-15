@@ -3,7 +3,8 @@ const SHUBHS_CATEGORIES = [
   { category_id: 2, category_name: 'Succulents', subtitle: 'Sculptural sun-lovers', image: 'images/plants/echeveria-elegans.jpg' },
   { category_id: 3, category_name: 'Statement Plants', subtitle: 'Living architecture', image: 'images/plants/fiddle-leaf-fig.jpg' },
   { category_id: 4, category_name: 'Air Purifying', subtitle: 'Calm & resilient foliage', image: 'images/plants/snake-plant.jpg' },
-  { category_id: 5, category_name: 'Flowering Plants', subtitle: 'Serene botanical blooms', image: 'images/plants/peace-lily.jpg' }
+  { category_id: 5, category_name: 'Flowering Plants', subtitle: 'Serene botanical blooms', image: 'images/plants/peace-lily.jpg' },
+  { category_id: 6, category_name: 'Fruiting Plants', subtitle: 'Homegrown harvest delights', image: 'images/plants/strawberry.jpg' }
 ];
 
 const SHUBHS_PLANTS = [
@@ -336,5 +337,104 @@ const SHUBHS_PLANTS = [
     gift_collections: 'Housewarming gifts,Birthday plant gifts', space_categories: 'Balcony',
     description: 'Fragrant Mogra jasmine with star-like ivory blossoms that perfume balconies at dusk.',
     image_url: 'https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    product_id: 31, category_id: 5, category_name: 'Flowering Plants',
+    product_name: 'Rain Lily (Yellow)', botanical_name: 'Zephyranthes citrina',
+    price: 399, stock: 28, light: 'Full sun to bright light', water: 'Every 3–4 days', care_level: 'Effortless',
+    soil: 'Well-draining garden & sand mix', humidity: 'Normal (40–65%)',
+    common_mistakes: 'Waterlogging dormant bulbs in heavy clay.',
+    seasonal_tips: 'Bursts into golden blooms right after monsoon showers.',
+    gift_collections: 'Beginner-friendly plant gifts,Birthday plant gifts', space_categories: 'Balcony',
+    description: 'Cheerful golden-yellow star blooms that spring to life after warm summer and monsoon rains.',
+    image_url: 'images/plants/rain-lily-yellow.jpg'
+  },
+  {
+    product_id: 32, category_id: 6, category_name: 'Fruiting Plants',
+    product_name: 'Mini Dragon Fruit', botanical_name: 'Selenicereus undatus',
+    price: 1199, stock: 16, light: 'Full direct sunlight', water: 'Every 7–10 days', care_level: 'Easy',
+    soil: 'Sandy, well-draining cactus & compost mix', humidity: 'Low to moderate (30–55%)',
+    common_mistakes: 'Overwatering or keeping in shade where it will not fruit.',
+    seasonal_tips: 'Support climbing stems with a sturdy stake on sunny balconies.',
+    gift_collections: 'Housewarming gifts,Premium plant collections', space_categories: 'Balcony',
+    description: 'Compact fruiting cactus with sculptural ribbed stems that produce vibrant pink dragon fruit.',
+    image_url: 'images/plants/mini-dragon-fruit.jpg'
+  },
+  {
+    product_id: 33, category_id: 6, category_name: 'Fruiting Plants',
+    product_name: 'Strawberry', botanical_name: 'Fragaria × ananassa',
+    price: 549, stock: 26, light: 'Full morning sun (5+ hours)', water: 'Every 2–3 days; keep moist', care_level: 'Easy',
+    soil: 'Rich, slightly acidic loamy mix', humidity: 'Medium (45–65%)',
+    common_mistakes: 'Letting ripe berries rest on damp soil.',
+    seasonal_tips: 'Mulch with dry straw or coco husk and feed during flowering.',
+    gift_collections: 'Birthday plant gifts,Beginner-friendly plant gifts', space_categories: 'Balcony,Small apartments',
+    description: 'Sweet homegrown ruby strawberries nestled beneath lush serrated leaves and delicate white blossoms.',
+    image_url: 'images/plants/strawberry.jpg'
+  },
+  {
+    product_id: 34, category_id: 5, category_name: 'Flowering Plants',
+    product_name: 'Cosmos Flower', botanical_name: 'Cosmos bipinnatus',
+    price: 449, stock: 30, light: 'Full sun (5–6 hours)', water: 'Every 3–4 days', care_level: 'Effortless',
+    soil: 'Light, well-draining potting soil', humidity: 'Normal (40–60%)',
+    common_mistakes: 'Over-fertilizing with nitrogen, causing lush leaves with fewer blooms.',
+    seasonal_tips: 'Deadhead spent flowers regularly for continuous seasonal colour.',
+    gift_collections: 'Birthday plant gifts,Beginner-friendly plant gifts', space_categories: 'Balcony',
+    description: 'Airy, feathery foliage crowned with papery pastel-pink and ivory blooms that sway in the breeze.',
+    image_url: 'images/plants/cosmos-flower.jpg'
+  },
+  {
+    product_id: 35, category_id: 5, category_name: 'Flowering Plants',
+    product_name: 'Asiatic Lily', botanical_name: 'Lilium asiatica',
+    price: 999, stock: 18, light: 'Bright sun to light afternoon shade', water: 'Every 3–5 days', care_level: 'Easy',
+    soil: 'Rich, well-draining bulb mix', humidity: 'Medium (45–60%)',
+    common_mistakes: 'Soggy soil rotting the underground bulb.',
+    seasonal_tips: 'Cut faded flower heads but leave green stems until they yellow naturally.',
+    gift_collections: 'Birthday plant gifts,Housewarming gifts,Premium plant collections', space_categories: 'Balcony,Living room',
+    description: 'Bold, radiant apricot-orange trumpet blooms on sturdy stems—an instant focal point for bright balconies.',
+    image_url: 'images/plants/asiatic-lily.jpg'
+  },
+  {
+    product_id: 36, category_id: 5, category_name: 'Flowering Plants',
+    product_name: 'Mini Sunflower', botanical_name: "Helianthus annuus 'Elf'",
+    price: 499, stock: 28, light: 'Full direct sun (6+ hours)', water: 'Every 2–3 days', care_level: 'Easy',
+    soil: 'Fertile, well-draining potting mix', humidity: 'Normal (40–60%)',
+    common_mistakes: 'Insufficient sunlight causing weak, leaning stems.',
+    seasonal_tips: 'Turn pot every few days for upright, balanced growth.',
+    gift_collections: 'Birthday plant gifts,Beginner-friendly plant gifts', space_categories: 'Balcony,Study room',
+    description: 'Dwarf golden-petalled sunflower bred for sunny windowsills, balconies, and cheerful desk gifts.',
+    image_url: 'images/plants/mini-sunflower.jpg'
+  },
+  {
+    product_id: 37, category_id: 5, category_name: 'Flowering Plants',
+    product_name: 'Tulip', botanical_name: 'Tulipa gesneriana',
+    price: 1299, stock: 14, light: 'Bright cool morning sun', water: 'Every 4–5 days', care_level: 'Moderate',
+    soil: 'Light, sandy well-draining bulb mix', humidity: 'Normal (40–55%)',
+    common_mistakes: 'Overwatering bulbs or placing near hot midday heat.',
+    seasonal_tips: 'Thrives in cool winter months; keep in a bright, airy spot.',
+    gift_collections: 'Premium plant collections,Birthday plant gifts', space_categories: 'Balcony,Living room',
+    description: 'Silky cup-shaped coral-rose and cream blooms on sleek stems—classic botanical elegance.',
+    image_url: 'images/plants/tulip.jpg'
+  },
+  {
+    product_id: 38, category_id: 6, category_name: 'Fruiting Plants',
+    product_name: 'Blueberry', botanical_name: 'Vaccinium corymbosum',
+    price: 1599, stock: 12, light: 'Full sun to light afternoon shade', water: 'Every 2–3 days; keep moist', care_level: 'Moderate',
+    soil: 'Acidic peat & pine-bark mix (pH 4.5–5.5)', humidity: 'Medium (50–65%)',
+    common_mistakes: 'Using alkaline garden soil or hard tap water.',
+    seasonal_tips: 'Mulch with pine needles or coco peat to keep roots cool and acidic.',
+    gift_collections: 'Premium plant collections,Housewarming gifts', space_categories: 'Balcony',
+    description: 'Compact dwarf blueberry bush bearing clusters of antioxidant-rich dusty-blue berries.',
+    image_url: 'images/plants/blueberry.jpg'
+  },
+  {
+    product_id: 39, category_id: 6, category_name: 'Fruiting Plants',
+    product_name: 'Mulberry', botanical_name: 'Morus nigra',
+    price: 1399, stock: 15, light: 'Full direct sunlight', water: 'Every 3–4 days', care_level: 'Easy',
+    soil: 'Rich, well-draining loamy compost mix', humidity: 'Normal (40–65%)',
+    common_mistakes: 'Keeping in shade where fruit yield drops.',
+    seasonal_tips: 'Prune lightly in late winter to keep a compact, prolific patio canopy.',
+    gift_collections: 'Housewarming gifts,Premium plant collections', space_categories: 'Balcony',
+    description: 'Dwarf fruiting mulberry tree producing sweet, deep-burgundy berries right on sunny terraces.',
+    image_url: 'images/plants/mulberry.jpg'
   }
 ];
