@@ -165,13 +165,23 @@ async function loadProducts() {
   } catch {
     storeProducts = typeof SHUBHS_PLANTS !== 'undefined' ? [...SHUBHS_PLANTS] : [];
   }
-  const chosen = new URLSearchParams(location.search).get('category');
-  if (chosen) {
-    ['productCategory', 'categoryFilter'].forEach(id => {
+  const params = new URLSearchParams(location.search);
+  const chosen = params.get('category');
+  const qParam = params.get('q');
+  if (qParam) {
+    ['searchInput', 'productSearch'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.value = chosen;
+      if (el) el.value = qParam;
     });
-    setActiveCategoryPill(chosen);
+  }
+  if (chosen || qParam) {
+    if (chosen) {
+      ['productCategory', 'categoryFilter'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = chosen;
+      });
+      setActiveCategoryPill(chosen);
+    }
     searchProducts();
   } else {
     renderStoreProducts();
@@ -195,7 +205,7 @@ function renderStoreProducts(list = storeProducts) {
   }
 }
 
-function searchProducts() {
+function searchProducts(scrollToResults = false) {
   const q = (document.getElementById('searchInput')?.value || document.getElementById('productSearch')?.value || '').toLowerCase().trim();
   const cat = document.getElementById('productCategory')?.value || document.getElementById('categoryFilter')?.value || 'all';
   setActiveCategoryPill(cat);
@@ -205,6 +215,9 @@ function searchProducts() {
       (cat === 'all' || p.category_name === cat)
     )
   );
+  if (scrollToResults) {
+    (document.getElementById('featured') || document.getElementById('allProducts'))?.scrollIntoView({ behavior: 'smooth' });
+  }
 }
 
 function filterCategory(category) {
@@ -220,7 +233,20 @@ document.addEventListener('DOMContentLoaded', () => {
     loadProducts();
   }
   ['searchInput', 'productSearch'].forEach(id => {
-    document.getElementById(id)?.addEventListener('input', searchProducts);
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const otherId = id === 'searchInput' ? 'productSearch' : 'searchInput';
+      const other = document.getElementById(otherId);
+      if (other) other.value = el.value;
+      searchProducts(false);
+    });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        searchProducts(true);
+      }
+    });
   });
   ['categoryFilter', 'productCategory'].forEach(id => {
     document.getElementById(id)?.addEventListener('change', () => {
